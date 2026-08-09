@@ -11,13 +11,11 @@ def input_error(func):
 
     return inner
 
-
 @input_error
 def add_contact(args, contacts):
     name, phone = args
     contacts[name] = phone
     return "Contact added."
-
 
 @input_error
 def change_contact(args, contacts):
@@ -29,7 +27,6 @@ def change_contact(args, contacts):
     contacts[name] = phone
     return "Contact updated."
 
-
 @input_error
 def show_phone(args, contacts):
     name = args[0]
@@ -38,7 +35,6 @@ def show_phone(args, contacts):
         raise KeyError
 
     return contacts[name]
-
 
 def show_all(contacts):
     if not contacts:
@@ -49,13 +45,14 @@ def show_all(contacts):
         for name, phone in contacts.items()
     )
 
-
 def parse_input(user_input):
+    if not user_input.strip():
+        return "", []
+
     cmd, *args = user_input.split()
     cmd = cmd.lower()
 
     return cmd, args
-
 
 def main():
     contacts = {}
@@ -66,6 +63,10 @@ def main():
         user_input = input("Enter a command: ")
 
         command, args = parse_input(user_input)
+
+        if not command:
+            print("Invalid command.")
+            continue
 
         if command in ["close", "exit"]:
             print("Good bye!")
@@ -88,7 +89,6 @@ def main():
 
         else:
             print("Invalid command.")
-
 
 if __name__ == "__main__":
     main()
